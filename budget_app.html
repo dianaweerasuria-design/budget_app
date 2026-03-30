@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Бюджет · Диана и Антон</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Nunito+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f5f3ef;
+  --surface: #ffffff;
+  --surface2: #f0ede8;
+  --border: #e2ddd6;
+  --text: #1c1a17;
+  --muted: #8a8278;
+  --accent: #d4763b;
+  --accent-light: #fdf0e8;
+  --green: #3a7d5a;
+  --green-light: #e8f5ee;
+  --red: #c0392b;
+  --red-light: #fdeaea;
+  --blue: #2c5f8a;
+  --blue-light: #e8f0f8;
+  --yellow: #c49a1a;
+  --yellow-light: #fdf7e3;
+  --purple: #6b4fa0;
+  --purple-light: #f0ebf8;
+  --font: 'Nunito', sans-serif;
+  --font2: 'Nunito Sans', sans-serif;
+  --radius: 14px;
+  --radius-sm: 8px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font2);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  font-size: 15px;
+}
+
+/* ── NAV ─────────────────────────────────────────────────────────────── */
+nav {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-logo {
+  font-family: var(--font);
+  font-weight: 800;
+  font-size: 18px;
+  color: var(--accent);
+  padding: 16px 12px 16px 0;
+  margin-right: 8px;
+  border-right: 1px solid var(--border);
+}
+
+.nav-btn {
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font);
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  transition: all .15s;
+}
+.nav-btn:hover { background: var(--surface2); color: var(--text); }
+.nav-btn.active { background: var(--accent-light); color: var(--accent); }
+
+main { padding: 24px; max-width: 900px; margin: 0 auto; display: none; }
+main.active { display: block; }
+
+/* ── CARDS ───────────────────────────────────────────────────────────── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.card-title {
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--text);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-title .icon {
+  width: 28px; height: 28px;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.icon-orange { background: var(--accent-light); }
+.icon-green { background: var(--green-light); }
+.icon-blue { background: var(--blue-light); }
+.icon-red { background: var(--red-light); }
+.icon-yellow { background: var(--yellow-light); }
+.icon-purple { background: var(--purple-light); }
+
+/* ── KPI ROW ─────────────────────────────────────────────────────────── */
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.kpi {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  text-align: center;
+}
+.kpi-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 6px; font-weight: 600; }
+.kpi-value { font-family: var(--font); font-size: 22px; font-weight: 800; }
+.kpi-sub { font-size: 11px; color: var(--muted); margin-top: 3px; }
+.kv-green { color: var(--green); }
+.kv-red { color: var(--red); }
+.kv-orange { color: var(--accent); }
+.kv-blue { color: var(--blue); }
+
+/* ── TABLE ───────────────────────────────────────────────────────────── */
+.tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
+.tbl th {
+  text-align: left; padding: 8px 12px;
+  background: var(--surface2);
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  border-bottom: 1px solid var(--border);
+}
+.tbl td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.tbl tr:last-child td { border-bottom: none; }
+.tbl tr:hover td { background: var(--surface2); }
+
+/* ── BADGE ───────────────────────────────────────────────────────────── */
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.badge-green { background: var(--green-light); color: var(--green); }
+.badge-red { background: var(--red-light); color: var(--red); }
+.badge-orange { background: var(--accent-light); color: var(--accent); }
+.badge-blue { background: var(--blue-light); color: var(--blue); }
+.badge-yellow { background: var(--yellow-light); color: var(--yellow); }
+.badge-gray { background: var(--surface2); color: var(--muted); }
+
+/* ── FORM ELEMENTS ───────────────────────────────────────────────────── */
+.form-row { display: grid; gap: 12px; margin-bottom: 12px; }
+.form-row-2 { grid-template-columns: 1fr 1fr; }
+.form-row-3 { grid-template-columns: 1fr 1fr 1fr; }
+
+label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; text-transform: uppercase; letter-spacing: .04em; }
+
+input[type=text], input[type=number], input[type=date], select, textarea {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font2);
+  font-size: 14px;
+  background: var(--bg);
+  color: var(--text);
+  outline: none;
+  transition: border-color .15s;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+
+/* ── BUTTONS ─────────────────────────────────────────────────────────── */
+.btn {
+  padding: 9px 18px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  border: none;
+  transition: all .15s;
+}
+.btn-primary { background: var(--accent); color: white; }
+.btn-primary:hover { filter: brightness(1.1); }
+.btn-ghost { background: var(--surface2); color: var(--text); }
+.btn-ghost:hover { background: var(--border); }
+.btn-danger { background: var(--red-light); color: var(--red); }
+.btn-danger:hover { background: var(--red); color: white; }
+.btn-sm { padding: 5px 10px; font-size: 11px; }
+
+/* ── PROGRESS BAR ────────────────────────────────────────────────────── */
+.progress-track {
+  background: var(--surface2);
+  border-radius: 10px;
+  height: 10px;
+  overflow: hidden;
+  margin: 6px 0;
+}
+.progress-fill {
+  height: 100%;
+  border-radius: 10px;
+  transition: width .5s ease;
+}
+
+/* ── SALARY DISPLAY ──────────────────────────────────────────────────── */
+.salary-period {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--surface2);
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+
+.salary-amount {
+  font-family: var(--font);
+  font-weight: 800;
+  color: var(--green);
+}
+
+/* ── EXPENSE ITEM ────────────────────────────────────────────────────── */
+.expense-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  margin-bottom: 8px;
+  background: var(--surface);
+}
+
+.expense-cat-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ── MODAL ───────────────────────────────────────────────────────────── */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.4);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 1000;
+  opacity: 0; pointer-events: none;
+  transition: opacity .2s;
+}
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+.modal {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 24px;
+  width: 100%;
+  max-width: 440px;
+  max-height: 90vh;
+  overflow-y: auto;
+  transform: translateY(10px);
+  transition: transform .2s;
+}
+.modal-overlay.open .modal { transform: translateY(0); }
+.modal-title { font-family: var(--font); font-weight: 800; font-size: 17px; margin-bottom: 20px; }
+.modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 20px; }
+
+/* ── TIMELINE ────────────────────────────────────────────────────────── */
+.timeline { position: relative; padding-left: 24px; }
+.timeline::before { content: ''; position: absolute; left: 7px; top: 0; bottom: 0; width: 2px; background: var(--border); }
+.tl-item { position: relative; margin-bottom: 12px; }
+.tl-item::before { content: ''; position: absolute; left: -20px; top: 12px; width: 10px; height: 10px; border-radius: 50%; background: var(--border); border: 2px solid var(--surface); }
+.tl-item.income::before { background: var(--green); }
+.tl-item.expense::before { background: var(--red); }
+.tl-item.save::before { background: var(--blue); }
+
+.tl-card {
+  background: var(--surface2);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-size: 13px;
+}
+.tl-date { font-size: 11px; color: var(--muted); margin-bottom: 2px; font-weight: 600; }
+.tl-title { font-weight: 600; }
+.tl-amount { font-family: var(--font); font-weight: 800; }
+
+/* ── MISC ────────────────────────────────────────────────────────────── */
+.section-gap { margin-bottom: 24px; }
+.flex-between { display: flex; justify-content: space-between; align-items: center; }
+.flex-center { display: flex; align-items: center; gap: 8px; }
+.text-muted { color: var(--muted); font-size: 13px; }
+.text-green { color: var(--green); }
+.text-red { color: var(--red); }
+.text-accent { color: var(--accent); }
+.font-bold { font-family: var(--font); font-weight: 800; }
+.mt-8 { margin-top: 8px; }
+.mt-16 { margin-top: 16px; }
+.edit-btn { background: none; border: none; cursor: pointer; color: var(--muted); font-size: 13px; padding: 4px 8px; border-radius: 4px; }
+.edit-btn:hover { background: var(--surface2); color: var(--text); }
+.del-btn { background: none; border: none; cursor: pointer; color: var(--red-light); font-size: 13px; padding: 4px 8px; border-radius: 4px; }
+.del-btn:hover { background: var(--red-light); color: var(--red); }
+
+.empty-state { text-align: center; padding: 40px 20px; color: var(--muted); font-size: 14px; }
+.empty-state .big { font-size: 32px; margin-bottom: 8px; }
+
+.month-nav { display: flex; align-items: center; gap: 12px; }
+.month-nav button { background: var(--surface2); border: none; border-radius: 6px; padding: 6px 12px; cursor: pointer; font-size: 16px; }
+.month-nav button:hover { background: var(--border); }
+.month-name { font-family: var(--font); font-weight: 800; font-size: 17px; min-width: 130px; text-align: center; }
+
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media(max-width: 600px) { .two-col { grid-template-columns: 1fr; } .form-row-2,.form-row-3 { grid-template-columns: 1fr; } }
+
+/* ── CALENDAR ─────────────────────────────────────────────────────────── */
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+.cal-header {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  padding: 6px 2px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+.cal-day {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px;
+  min-height: 72px;
+  font-size: 11px;
+  background: var(--surface);
+}
+.cal-day.empty { border-color: transparent; background: transparent; min-height: 0; }
+.cal-day.today { border-color: var(--accent); border-width: 2px; }
+.cal-day.has-salary { background: var(--green-light); border-color: var(--green); }
+.cal-day.has-fixed { background: var(--red-light); border-color: var(--red); }
+.cal-day.has-both { background: var(--yellow-light); border-color: var(--yellow); }
+.cal-day-num { font-family: var(--font); font-weight: 700; font-size: 12px; margin-bottom: 3px; }
+.cal-salary-tag { color: var(--green); font-weight: 700; font-size: 10px; line-height: 1.4; }
+.cal-fixed-tag { color: var(--red); font-size: 10px; line-height: 1.4; }
+.cal-remain { margin-top: 4px; font-family: var(--font); font-weight: 800; font-size: 10px; padding: 2px 5px; border-radius: 4px; display: inline-block; }
+.cal-remain.positive { background: #c6ead8; color: var(--green); }
+.cal-remain.negative { background: #f5c6c2; color: var(--red); }
+@media(max-width: 600px) { .cal-day { min-height: 56px; padding: 4px; } .cal-day-num { font-size: 11px; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">💸 Бюджет</div>
+  <button class="nav-btn active" onclick="showPage('overview')">Обзор</button>
+  <button class="nav-btn" onclick="showPage('salary')">Зарплаты</button>
+  <button class="nav-btn" onclick="showPage('expenses')">Расходы</button>
+  <button class="nav-btn" onclick="showPage('goals')">Копилки</button>
+  <button class="nav-btn" onclick="showPage('debts')">Долги</button>
+  <button class="nav-btn" onclick="showPage('calendar')">Календарь</button>
+  <button class="nav-btn" onclick="showPage('settings')">⚙</button>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<!-- PAGE: OVERVIEW -->
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<main id="page-overview" class="active">
+  <div class="flex-between" style="margin-bottom:20px">
+    <div>
+      <h1 style="font-family:var(--font);font-weight:800;font-size:22px">Привет, Диана 👋</h1>
+      <div class="text-muted" id="today-date"></div>
+    </div>
+    <div class="month-nav">
+      <button onclick="changeMonth(-1)">‹</button>
+      <div class="month-name" id="overview-month-name"></div>
+      <button onclick="changeMonth(1)">›</button>
+    </div>
+  </div>
+
+  <div class="kpi-row" id="overview-kpis"></div>
+
+  <div class="two-col">
+    <div>
+      <div class="card">
+        <div class="card-title"><div class="icon icon-green">💰</div>Поступления в этом месяце</div>
+        <div id="overview-income-list"></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><div class="icon icon-red">💳</div>Обязательные платежи</div>
+        <div id="overview-fixed-list"></div>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <div class="card-title"><div class="icon icon-orange">🛒</div>Расходы за месяц</div>
+        <div id="overview-exp-chart"></div>
+        <div id="overview-exp-list"></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><div class="icon icon-blue">🎯</div>Прогресс по копилкам</div>
+        <div id="overview-goals-list"></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<!-- PAGE: SALARY -->
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<main id="page-salary">
+  <div class="flex-between" style="margin-bottom:20px">
+    <h1 style="font-family:var(--font);font-weight:800;font-size:22px">Зарплаты</h1>
+    <div class="month-nav">
+      <button onclick="changeSalaryMonth(-1)">‹</button>
+      <div class="month-name" id="salary-month-name"></div>
+      <button onclick="changeSalaryMonth(1)">›</button>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title"><div class="icon icon-green">👩</div>Диана</div>
+      <div style="margin-bottom:12px">
+        <label>Ставка за рабочий день</label>
+        <div class="flex-center">
+          <input type="number" id="diana-rate" style="max-width:120px" value="2500" onchange="saveSettings();renderSalary()">
+          <span class="text-muted">₽ / день</span>
+        </div>
+      </div>
+      <div id="diana-salary-periods"></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><div class="icon icon-blue">👨</div>Антон</div>
+      <div style="margin-bottom:12px">
+        <div class="form-row form-row-2">
+          <div>
+            <label>Зп 5-го числа</label>
+            <input type="number" id="anton-zp1" value="35000" onchange="saveSettings();renderSalary()">
+          </div>
+          <div>
+            <label>Зп 20-го числа</label>
+            <input type="number" id="anton-zp2" value="35000" onchange="saveSettings();renderSalary()">
+          </div>
+        </div>
+      </div>
+      <div id="anton-salary-periods"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="icon icon-orange">📅</div>Следующие выплаты</div>
+    <div id="upcoming-salary"></div>
+  </div>
+</main>
+
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<!-- PAGE: EXPENSES -->
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<main id="page-expenses">
+  <div class="flex-between" style="margin-bottom:20px">
+    <h1 style="font-family:var(--font);font-weight:800;font-size:22px">Расходы</h1>
+    <div class="flex-center">
+      <div class="month-nav">
+        <button onclick="changeExpMonth(-1)">‹</button>
+        <div class="month-name" id="exp-month-name"></div>
+        <button onclick="changeExpMonth(1)">›</button>
+      </div>
+      <button class="btn btn-primary" onclick="openExpModal()">+ Добавить</button>
+    </div>
+  </div>
+
+  <div class="kpi-row" id="exp-kpis"></div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title"><div class="icon icon-orange">📊</div>По категориям</div>
+      <div id="exp-by-cat"></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><div class="icon icon-red">📋</div>Все расходы</div>
+      <div id="exp-list"></div>
+    </div>
+  </div>
+</main>
+
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<!-- PAGE: GOALS -->
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<main id="page-goals">
+  <div class="flex-between" style="margin-bottom:20px">
+    <h1 style="font-family:var(--font);font-weight:800;font-size:22px">Копилки</h1>
+    <button class="btn btn-primary" onclick="openGoalModal()">+ Новая копилка</button>
+  </div>
+  <div id="goals-list"></div>
+</main>
+
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<!-- PAGE: DEBTS -->
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<main id="page-debts">
+  <div class="flex-between" style="margin-bottom:20px">
+    <h1 style="font-family:var(--font);font-weight:800;font-size:22px">Долги и кредиты</h1>
+    <button class="btn btn-primary" onclick="openDebtModal()">+ Добавить</button>
+  </div>
+  <div class="kpi-row" id="debt-kpis"></div>
+  <div id="debts-list"></div>
+</main>
+
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<!-- PAGE: CALENDAR -->
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<main id="page-calendar">
+  <div class="flex-between" style="margin-bottom:20px">
+    <h1 style="font-family:var(--font);font-weight:800;font-size:22px">Календарь</h1>
+    <div class="month-nav">
+      <button onclick="changeCalMonth(-1)">‹</button>
+      <div class="month-name" id="cal-month-name"></div>
+      <button onclick="changeCalMonth(1)">›</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;gap:16px;margin-bottom:16px;font-size:12px;flex-wrap:wrap;color:var(--muted)">
+      <span style="display:flex;align-items:center;gap:5px"><span style="width:12px;height:12px;border-radius:3px;background:var(--green-light);border:2px solid var(--green);flex-shrink:0"></span>Зарплата</span>
+      <span style="display:flex;align-items:center;gap:5px"><span style="width:12px;height:12px;border-radius:3px;background:var(--red-light);border:2px solid var(--red);flex-shrink:0"></span>Обязательный платёж</span>
+      <span style="display:flex;align-items:center;gap:5px"><span style="width:12px;height:12px;border-radius:3px;background:var(--yellow-light);border:2px solid var(--yellow);flex-shrink:0"></span>Зп + платёж</span>
+    </div>
+    <div id="calendar-grid"></div>
+  </div>
+
+  <div class="card" id="cal-summary-card" style="display:none">
+    <div class="card-title"><div class="icon icon-green">📊</div>Итог по дням выплат</div>
+    <div id="cal-summary"></div>
+  </div>
+</main>
+
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<!-- PAGE: SETTINGS -->
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<main id="page-settings">
+  <h1 style="font-family:var(--font);font-weight:800;font-size:22px;margin-bottom:20px">Настройки</h1>
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title"><div class="icon icon-red">💳</div>Фиксированные платежи</div>
+      <div id="fixed-payments-list"></div>
+      <button class="btn btn-ghost mt-16" onclick="openFixedModal()" style="width:100%">+ Добавить платёж</button>
+    </div>
+    <div class="card">
+      <div class="card-title"><div class="icon icon-orange">🏷</div>Категории расходов</div>
+      <div id="categories-list"></div>
+      <div class="flex-center mt-16">
+        <input type="text" id="new-cat-name" placeholder="Название категории" style="flex:1">
+        <input type="color" id="new-cat-color" value="#d4763b" style="width:40px;height:36px;padding:2px;border-radius:6px;cursor:pointer">
+        <button class="btn btn-ghost" onclick="addCategory()">+</button>
+      </div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:0">
+    <div class="card-title"><div class="icon icon-yellow">⚠️</div>Сброс данных</div>
+    <div class="text-muted" style="margin-bottom:12px">Удалить все расходы и вернуть данные к начальным.</div>
+    <button class="btn btn-danger" onclick="if(confirm('Сбросить все данные?'))resetData()">Сбросить данные</button>
+  </div>
+</main>
+
+<!-- ── MODALS ──────────────────────────────────────────────────────── -->
+<div class="modal-overlay" id="exp-modal">
+  <div class="modal">
+    <div class="modal-title" id="exp-modal-title">Добавить расход</div>
+    <div class="form-row">
+      <div>
+        <label>Дата</label>
+        <input type="date" id="exp-date">
+      </div>
+    </div>
+    <div class="form-row">
+      <div>
+        <label>Название</label>
+        <input type="text" id="exp-name" placeholder="Самокат, продукты...">
+      </div>
+    </div>
+    <div class="form-row form-row-2">
+      <div>
+        <label>Сумма (₽)</label>
+        <input type="number" id="exp-amount" placeholder="0">
+      </div>
+      <div>
+        <label>Категория</label>
+        <select id="exp-cat"></select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div>
+        <label>Чей расход</label>
+        <select id="exp-who">
+          <option value="diana">Диана</option>
+          <option value="anton">Антон</option>
+          <option value="shared">Общий</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('exp-modal')">Отмена</button>
+      <button class="btn btn-primary" onclick="saveExpense()">Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="goal-modal">
+  <div class="modal">
+    <div class="modal-title" id="goal-modal-title">Новая копилка</div>
+    <div class="form-row">
+      <div><label>Название</label><input type="text" id="goal-name" placeholder="Шри-Ланка, отпуск..."></div>
+    </div>
+    <div class="form-row form-row-2">
+      <div><label>Цель (₽)</label><input type="number" id="goal-target" placeholder="50000"></div>
+      <div><label>Уже накоплено (₽)</label><input type="number" id="goal-saved" placeholder="0"></div>
+    </div>
+    <div class="form-row form-row-2">
+      <div><label>Дедлайн</label><input type="date" id="goal-deadline"></div>
+      <div><label>Цвет</label><input type="color" id="goal-color" value="#3a7d5a"></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('goal-modal')">Отмена</button>
+      <button class="btn btn-primary" onclick="saveGoal()">Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="deposit-modal">
+  <div class="modal">
+    <div class="modal-title">Пополнить копилку</div>
+    <div style="margin-bottom:12px;color:var(--muted);font-size:13px" id="deposit-goal-name"></div>
+    <div class="form-row">
+      <div><label>Сумма (₽)</label><input type="number" id="deposit-amount" placeholder="0"></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('deposit-modal')">Отмена</button>
+      <button class="btn btn-primary" onclick="confirmDeposit()">Пополнить</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="debt-modal">
+  <div class="modal">
+    <div class="modal-title" id="debt-modal-title">Добавить долг</div>
+    <div class="form-row">
+      <div><label>Название (банк, кому)</label><input type="text" id="debt-name" placeholder="Тинькофф кредитка"></div>
+    </div>
+    <div class="form-row form-row-2">
+      <div><label>Остаток долга (₽)</label><input type="number" id="debt-balance" placeholder="95000"></div>
+      <div><label>Мин. платёж (₽/мес)</label><input type="number" id="debt-payment" placeholder="8000"></div>
+    </div>
+    <div class="form-row form-row-2">
+      <div><label>Ставка (%/год)</label><input type="number" id="debt-rate" placeholder="30" step="0.1"></div>
+      <div><label>Чей долг</label>
+        <select id="debt-who">
+          <option value="diana">Диана</option>
+          <option value="anton">Антон</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div><label>День оплаты</label>
+        <select id="debt-day">
+          <option value="5">5-е число (зп Антона)</option>
+          <option value="17">17-е число (зп Дианы)</option>
+          <option value="20">20-е число (зп Антона)</option>
+          <option value="27">27-е число (зп Дианы)</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('debt-modal')">Отмена</button>
+      <button class="btn btn-primary" onclick="saveDebt()">Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="fixed-modal">
+  <div class="modal">
+    <div class="modal-title">Фиксированный платёж</div>
+    <div class="form-row">
+      <div><label>Название</label><input type="text" id="fixed-name" placeholder="Аренда, подписка..."></div>
+    </div>
+    <div class="form-row form-row-2">
+      <div><label>Сумма (₽)</label><input type="number" id="fixed-amount" placeholder="22500"></div>
+      <div><label>День месяца</label><input type="number" id="fixed-day" placeholder="20" min="1" max="31"></div>
+    </div>
+    <div class="form-row">
+      <div><label>Последний месяц (или пусто)</label><input type="month" id="fixed-until"></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('fixed-modal')">Отмена</button>
+      <button class="btn btn-primary" onclick="saveFixed()">Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── STATE ─────────────────────────────────────────────────────────────────────
+const DEFAULT_DATA = {
+  settings: {
+    dianaRate: 2500,
+    antonZp1: 35000,
+    antonZp2: 35000,
+  },
+  categories: [
+    { id: 'food', name: 'Еда дома', color: '#3a7d5a' },
+    { id: 'delivery', name: 'Доставка еды', color: '#d4763b' },
+    { id: 'cafe', name: 'Кафе / рестораны', color: '#c49a1a' },
+    { id: 'transport', name: 'Транспорт / такси', color: '#2c5f8a' },
+    { id: 'shopping', name: 'Шопинг / Ozon', color: '#6b4fa0' },
+    { id: 'health', name: 'Здоровье / аптека', color: '#c0392b' },
+    { id: 'entertainment', name: 'Развлечения', color: '#1a7a8a' },
+    { id: 'other', name: 'Прочее', color: '#8a8278' },
+  ],
+  fixedPayments: [
+    { id: 'rent', name: 'Аренда + коммуналка', amount: 22500, day: 20, until: null },
+    { id: 'diana-credit', name: 'Кредитка Дианы', amount: 5000, day: 17, until: '2026-06' },
+    { id: 'anton-credit1', name: 'Кредитка Антон (Тинькофф)', amount: 8000, day: 5, until: null },
+    { id: 'anton-credit2', name: 'Кредит Антон (Альфа-Банк)', amount: 1500, day: 20, until: null },
+    { id: 'anton-split', name: 'Сплит Антон', amount: 4000, day: 20, until: '2026-04' },
+  ],
+  goals: [
+    { id: 'srilanka', name: 'Шри-Ланка 🌴', target: 50000, saved: 0, deadline: '2026-05-01', color: '#3a7d5a' },
+    { id: 'spb', name: 'Питер 🏛️', target: 40000, saved: 0, deadline: '2026-06-05', color: '#2c5f8a' },
+  ],
+  debts: [
+    { id: 'd1', name: 'Кредитка Тинькофф', balance: 95000, payment: 8000, rate: 32, who: 'anton', day: 5 },
+    { id: 'd2', name: 'Кредит Альфа-Банк', balance: 30000, payment: 1500, rate: 22, who: 'anton', day: 20 },
+    { id: 'd3', name: 'Кредитка Диана', balance: 15000, payment: 5000, rate: 0, who: 'diana', day: 17 },
+  ],
+  expenses: [],
+};
+
+let data = JSON.parse(JSON.stringify(DEFAULT_DATA));
+let currentMonth = new Date();
+let salaryMonth = new Date();
+let expMonth = new Date();
+let calMonth = new Date();
+let editingId = null;
+let depositGoalId = null;
+
+function loadData() {
+  const saved = localStorage.getItem('budget_app_v2');
+  if (saved) {
+    try { data = JSON.parse(saved); } catch(e) {}
+  }
+  // sync settings fields
+  document.getElementById('diana-rate').value = data.settings.dianaRate;
+  document.getElementById('anton-zp1').value = data.settings.antonZp1;
+  document.getElementById('anton-zp2').value = data.settings.antonZp2;
+}
+
+function saveData() { localStorage.setItem('budget_app_v2', JSON.stringify(data)); }
+
+function saveSettings() {
+  data.settings.dianaRate = +document.getElementById('diana-rate').value || 2500;
+  data.settings.antonZp1 = +document.getElementById('anton-zp1').value || 35000;
+  data.settings.antonZp2 = +document.getElementById('anton-zp2').value || 35000;
+  saveData();
+}
+
+function resetData() {
+  data = JSON.parse(JSON.stringify(DEFAULT_DATA));
+  saveData(); location.reload();
+}
+
+// ── HELPERS ───────────────────────────────────────────────────────────────────
+function fmt(n) { return Math.round(n).toLocaleString('ru') + ' ₽'; }
+function fmtShort(n) { return Math.round(n).toLocaleString('ru'); }
+function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2); }
+
+const MONTHS_RU = ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+const MONTHS_GEN = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+
+function monthKey(d) { return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`; }
+function sameMonth(d, ref) { return d.getFullYear() === ref.getFullYear() && d.getMonth() === ref.getMonth(); }
+
+function workdaysBetween(start, end) {
+  let count = 0;
+  let d = new Date(start);
+  d.setDate(d.getDate() + 1);
+  while (d <= end) {
+    if (d.getDay() !== 0 && d.getDay() !== 6) count++;
+    d.setDate(d.getDate() + 1);
+  }
+  return count;
+}
+
+function getDianaSalaryPeriods(monthDate) {
+  const y = monthDate.getFullYear(), m = monthDate.getMonth();
+  const prev17 = new Date(y, m-1, 17);
+  const d27 = new Date(y, m-1, 27);
+  const d17 = new Date(y, m, 17);
+  const d27this = new Date(y, m, 27);
+  const days1 = workdaysBetween(prev17, d27);
+  const days2 = workdaysBetween(d27, d17);
+  const days3 = workdaysBetween(d17, d27this);
+  const rate = data.settings.dianaRate;
+  return [
+    { date: d27, label: `27 ${MONTHS_GEN[m-1 < 0 ? 11 : m-1]}`, days: days1, amount: days1 * rate, period: `17 ${MONTHS_GEN[m-1 < 0 ? 11 : m-1]} → 27 ${MONTHS_GEN[m-1 < 0 ? 11 : m-1]}` },
+    { date: d17, label: `17 ${MONTHS_GEN[m]}`, days: days2, amount: days2 * rate, period: `27 ${MONTHS_GEN[m-1 < 0 ? 11 : m-1]} → 17 ${MONTHS_GEN[m]}` },
+    { date: d27this, label: `27 ${MONTHS_GEN[m]}`, days: days3, amount: days3 * rate, period: `17 ${MONTHS_GEN[m]} → 27 ${MONTHS_GEN[m]}` },
+  ];
+}
+
+function isFixedActive(fp, monthDate) {
+  if (!fp.until) return true;
+  return monthKey(monthDate) <= fp.until;
+}
+
+function getFixedForMonth(monthDate) {
+  return data.fixedPayments.filter(fp => isFixedActive(fp, monthDate));
+}
+
+function getExpensesForMonth(monthDate) {
+  const mk = monthKey(monthDate);
+  return data.expenses.filter(e => e.date && e.date.startsWith(mk));
+}
+
+function getCategoryById(id) {
+  return data.categories.find(c => c.id === id) || { name: id, color: '#8a8278' };
+}
+
+// ── NAVIGATION ────────────────────────────────────────────────────────────────
+function showPage(page) {
+  document.querySelectorAll('main').forEach(m => m.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b => {
+    const match = page === 'overview' ? 'обзор' : page === 'salary' ? 'зарп' : page === 'expenses' ? 'расход' : page === 'goals' ? 'копил' : page === 'debts' ? 'долг' : page === 'calendar' ? 'календ' : '⚙';
+    if (b.textContent.toLowerCase().includes(match)) b.classList.add('active');
+  });
+  if (page === 'overview') renderOverview();
+  if (page === 'salary') renderSalary();
+  if (page === 'expenses') renderExpenses();
+  if (page === 'goals') renderGoals();
+  if (page === 'debts') renderDebts();
+  if (page === 'calendar') renderCalendar();
+  if (page === 'settings') renderSettings();
+}
+
+// ── OVERVIEW ─────────────────────────────────────────────────────────────────
+function changeMonth(delta) {
+  currentMonth = new Date(currentMonth.getFullYear(), currentMonth.getMonth() + delta, 1);
+  renderOverview();
+}
+
+function renderOverview() {
+  document.getElementById('today-date').textContent = new Date().toLocaleDateString('ru', {weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  document.getElementById('overview-month-name').textContent = MONTHS_RU[currentMonth.getMonth()] + ' ' + currentMonth.getFullYear();
+
+  const salaryPeriods = getDianaSalaryPeriods(currentMonth);
+  const dianaIncome = salaryPeriods.filter(p => sameMonth(p.date, currentMonth)).reduce((s,p) => s + p.amount, 0);
+  const antonIncome = data.settings.antonZp1 + data.settings.antonZp2;
+  const totalIncome = dianaIncome + antonIncome;
+  const fixed = getFixedForMonth(currentMonth);
+  const totalFixed = fixed.reduce((s,f) => s + f.amount, 0);
+  const expenses = getExpensesForMonth(currentMonth);
+  const totalExp = expenses.reduce((s,e) => s + (e.amount || 0), 0);
+  const balance = totalIncome - totalFixed - totalExp;
+
+  document.getElementById('overview-kpis').innerHTML = `
+    <div class="kpi"><div class="kpi-label">Доходы</div><div class="kpi-value kv-green">${fmtShort(totalIncome)}</div><div class="kpi-sub">₽ в месяц</div></div>
+    <div class="kpi"><div class="kpi-label">Обязательные</div><div class="kpi-value kv-red">${fmtShort(totalFixed)}</div><div class="kpi-sub">₽ фиксировано</div></div>
+    <div class="kpi"><div class="kpi-label">Расходы</div><div class="kpi-value kv-orange">${fmtShort(totalExp)}</div><div class="kpi-sub">₽ потрачено</div></div>
+    <div class="kpi"><div class="kpi-label">Свободно</div><div class="kpi-value ${balance >= 0 ? 'kv-green' : 'kv-red'}">${fmtShort(balance)}</div><div class="kpi-sub">₽ остаток</div></div>
+  `;
+
+  const incomeHTML = salaryPeriods.filter(p => sameMonth(p.date, currentMonth)).map(p => `
+    <div class="salary-period">
+      <div><div style="font-weight:600;font-size:13px">${p.label} — Диана</div><div class="text-muted" style="font-size:11px">${p.days} раб. дней × ${data.settings.dianaRate} ₽</div></div>
+      <div class="salary-amount">${fmt(p.amount)}</div>
+    </div>
+  `).join('') + `
+    <div class="salary-period">
+      <div><div style="font-weight:600;font-size:13px">5-е — Антон</div></div>
+      <div class="salary-amount">${fmt(data.settings.antonZp1)}</div>
+    </div>
+    <div class="salary-period">
+      <div><div style="font-weight:600;font-size:13px">20-е — Антон</div></div>
+      <div class="salary-amount">${fmt(data.settings.antonZp2)}</div>
+    </div>
+  `;
+  document.getElementById('overview-income-list').innerHTML = incomeHTML;
+
+  document.getElementById('overview-fixed-list').innerHTML = fixed.map(f => `
+    <div class="flex-between" style="padding:8px 0;border-bottom:1px solid var(--border)">
+      <div><span style="font-size:13px;font-weight:600">${f.name}</span><span class="text-muted" style="font-size:11px;margin-left:6px">${f.day}-е</span></div>
+      <span class="text-red font-bold" style="font-size:13px">−${fmt(f.amount)}</span>
+    </div>
+  `).join('') || '<div class="empty-state"><div class="big">✓</div>Нет платежей</div>';
+
+  // expenses by category
+  const byCat = {};
+  expenses.forEach(e => {
+    byCat[e.category] = (byCat[e.category] || 0) + (e.amount || 0);
+  });
+  const catEntries = Object.entries(byCat).sort((a,b) => b[1]-a[1]);
+  const maxCat = catEntries[0]?.[1] || 1;
+  document.getElementById('overview-exp-chart').innerHTML = catEntries.map(([catId, amt]) => {
+    const cat = getCategoryById(catId);
+    return `<div style="margin-bottom:8px">
+      <div class="flex-between" style="font-size:12px;margin-bottom:3px"><span style="font-weight:600">${cat.name}</span><span style="color:var(--muted)">${fmt(amt)}</span></div>
+      <div class="progress-track"><div class="progress-fill" style="width:${(amt/maxCat*100).toFixed(0)}%;background:${cat.color}"></div></div>
+    </div>`;
+  }).join('') || '<div class="text-muted" style="font-size:13px;padding:8px 0">Расходов нет</div>';
+  document.getElementById('overview-exp-list').innerHTML = '';
+
+  // goals
+  document.getElementById('overview-goals-list').innerHTML = data.goals.map(g => {
+    const pct = Math.min(100, Math.round(g.saved / g.target * 100));
+    const left = g.target - g.saved;
+    return `<div style="margin-bottom:14px">
+      <div class="flex-between" style="margin-bottom:4px">
+        <span style="font-weight:600;font-size:13px">${g.name}</span>
+        <span class="text-muted" style="font-size:12px">${fmtShort(g.saved)} / ${fmtShort(g.target)} ₽</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" style="width:${pct}%;background:${g.color}"></div></div>
+      <div class="text-muted" style="font-size:11px;margin-top:3px">${pct}% · осталось ${fmt(left)}</div>
+    </div>`;
+  }).join('') || '<div class="text-muted" style="font-size:13px">Нет копилок</div>';
+}
+
+// ── SALARY ────────────────────────────────────────────────────────────────────
+function changeSalaryMonth(delta) {
+  salaryMonth = new Date(salaryMonth.getFullYear(), salaryMonth.getMonth() + delta, 1);
+  renderSalary();
+}
+
+function renderSalary() {
+  document.getElementById('salary-month-name').textContent = MONTHS_RU[salaryMonth.getMonth()] + ' ' + salaryMonth.getFullYear();
+  const periods = getDianaSalaryPeriods(salaryMonth);
+  const rate = data.settings.dianaRate;
+
+  document.getElementById('diana-salary-periods').innerHTML = periods.map(p => `
+    <div class="salary-period">
+      <div>
+        <div style="font-weight:700;font-size:14px">${p.label}</div>
+        <div class="text-muted" style="font-size:11px">${p.period}</div>
+        <div class="text-muted" style="font-size:11px">${p.days} раб. дней × ${rate} ₽</div>
+      </div>
+      <div class="salary-amount" style="font-size:18px">${fmt(p.amount)}</div>
+    </div>
+  `).join('');
+
+  document.getElementById('anton-salary-periods').innerHTML = `
+    <div class="salary-period">
+      <div><div style="font-weight:700;font-size:14px">5-е число</div><div class="text-muted" style="font-size:11px">Аванс</div></div>
+      <div class="salary-amount" style="font-size:18px">${fmt(data.settings.antonZp1)}</div>
+    </div>
+    <div class="salary-period">
+      <div><div style="font-weight:700;font-size:14px">20-е число</div><div class="text-muted" style="font-size:11px">Основная</div></div>
+      <div class="salary-amount" style="font-size:18px">${fmt(data.settings.antonZp2)}</div>
+    </div>
+    <div style="padding:12px 14px;background:var(--green-light);border-radius:var(--radius-sm);margin-top:8px">
+      <div class="text-muted" style="font-size:11px">Итого в месяц</div>
+      <div style="font-family:var(--font);font-weight:800;font-size:20px;color:var(--green)">${fmt(data.settings.antonZp1 + data.settings.antonZp2)}</div>
+    </div>
+  `;
+
+  // Upcoming salaries (next 60 days)
+  const today = new Date();
+  const upcoming = [];
+  for (let i = 0; i < 3; i++) {
+    const m = new Date(today.getFullYear(), today.getMonth() + i, 1);
+    const ps = getDianaSalaryPeriods(m);
+    ps.forEach(p => { if (p.date >= today) upcoming.push({ ...p, who: 'Диана', color: '#3a7d5a' }); });
+    [5, 20].forEach(day => {
+      const dt = new Date(m.getFullYear(), m.getMonth(), day);
+      if (dt >= today) upcoming.push({ date: dt, label: `${day}-е ${MONTHS_GEN[m.getMonth()]}`, amount: day === 5 ? data.settings.antonZp1 : data.settings.antonZp2, who: 'Антон', color: '#2c5f8a' });
+    });
+  }
+  upcoming.sort((a,b) => a.date - b.date);
+
+  document.getElementById('upcoming-salary').innerHTML = '<div class="timeline">' + upcoming.slice(0, 8).map(u => {
+    const diff = Math.ceil((u.date - today) / 86400000);
+    return `<div class="tl-item income">
+      <div class="tl-card">
+        <div class="tl-date">${u.label}${diff === 0 ? ' · сегодня' : diff > 0 ? ` · через ${diff} дн.` : ''}</div>
+        <div class="flex-between">
+          <span class="tl-title">${u.who}</span>
+          <span class="tl-amount" style="color:${u.color}">${fmt(u.amount)}</span>
+        </div>
+      </div>
+    </div>`;
+  }).join('') + '</div>';
+}
+
+// ── EXPENSES ──────────────────────────────────────────────────────────────────
+function changeExpMonth(delta) {
+  expMonth = new Date(expMonth.getFullYear(), expMonth.getMonth() + delta, 1);
+  renderExpenses();
+}
+
+function renderExpenses() {
+  document.getElementById('exp-month-name').textContent = MONTHS_RU[expMonth.getMonth()] + ' ' + expMonth.getFullYear();
+  const expenses = getExpensesForMonth(expMonth).sort((a,b) => b.date.localeCompare(a.date));
+  const total = expenses.reduce((s,e) => s + (e.amount||0), 0);
+  const dianaTotal = expenses.filter(e => e.who === 'diana').reduce((s,e) => s+e.amount, 0);
+  const antonTotal = expenses.filter(e => e.who === 'anton').reduce((s,e) => s+e.amount, 0);
+  const sharedTotal = expenses.filter(e => e.who === 'shared').reduce((s,e) => s+e.amount, 0);
+
+  document.getElementById('exp-kpis').innerHTML = `
+    <div class="kpi"><div class="kpi-label">Всего</div><div class="kpi-value kv-orange">${fmtShort(total)}</div><div class="kpi-sub">₽</div></div>
+    <div class="kpi"><div class="kpi-label">Диана</div><div class="kpi-value" style="color:var(--purple)">${fmtShort(dianaTotal)}</div><div class="kpi-sub">₽</div></div>
+    <div class="kpi"><div class="kpi-label">Антон</div><div class="kpi-value kv-blue">${fmtShort(antonTotal)}</div><div class="kpi-sub">₽</div></div>
+    <div class="kpi"><div class="kpi-label">Общие</div><div class="kpi-value kv-green">${fmtShort(sharedTotal)}</div><div class="kpi-sub">₽</div></div>
+  `;
+
+  // by category
+  const byCat = {};
+  expenses.forEach(e => { byCat[e.category] = (byCat[e.category]||0) + e.amount; });
+  const catEntries = Object.entries(byCat).sort((a,b) => b[1]-a[1]);
+  document.getElementById('exp-by-cat').innerHTML = catEntries.length ? catEntries.map(([catId, amt]) => {
+    const cat = getCategoryById(catId);
+    const pct = total > 0 ? (amt/total*100).toFixed(0) : 0;
+    return `<div style="margin-bottom:10px">
+      <div class="flex-between" style="font-size:13px;margin-bottom:4px">
+        <span class="flex-center"><span style="width:10px;height:10px;border-radius:50%;background:${cat.color};flex-shrink:0"></span><span style="font-weight:600">${cat.name}</span></span>
+        <span class="text-muted">${fmt(amt)} · ${pct}%</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" style="width:${pct}%;background:${cat.color}"></div></div>
+    </div>`;
+  }).join('') : '<div class="empty-state"><div class="big">📊</div>Нет данных</div>';
+
+  // list
+  document.getElementById('exp-list').innerHTML = expenses.length ? expenses.map(e => {
+    const cat = getCategoryById(e.category);
+    const whoLabel = e.who === 'diana' ? 'Д' : e.who === 'anton' ? 'А' : 'О';
+    const whoBg = e.who === 'diana' ? '#f0ebf8' : e.who === 'anton' ? '#e8f0f8' : '#e8f5ee';
+    const whoColor = e.who === 'diana' ? '#6b4fa0' : e.who === 'anton' ? '#2c5f8a' : '#3a7d5a';
+    return `<div class="expense-item">
+      <div class="expense-cat-dot" style="background:${cat.color}"></div>
+      <div style="flex:1;min-width:0">
+        <div style="font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${e.name}</div>
+        <div class="text-muted" style="font-size:11px">${e.date} · ${cat.name}</div>
+      </div>
+      <div style="text-align:right;flex-shrink:0">
+        <div style="font-family:var(--font);font-weight:800;font-size:14px;color:var(--red)">−${fmt(e.amount)}</div>
+        <div style="display:inline-block;padding:1px 6px;border-radius:10px;font-size:10px;font-weight:700;background:${whoBg};color:${whoColor}">${whoLabel}</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:2px">
+        <button class="edit-btn" onclick="editExpense('${e.id}')">✏️</button>
+        <button class="del-btn" onclick="deleteExpense('${e.id}')">✕</button>
+      </div>
+    </div>`;
+  }).join('') : '<div class="empty-state"><div class="big">💸</div>Расходов нет.<br>Нажми + чтобы добавить.</div>';
+}
+
+function openExpModal(id) {
+  editingId = id || null;
+  const today = new Date().toISOString().slice(0,10);
+  if (id) {
+    const e = data.expenses.find(x => x.id === id);
+    document.getElementById('exp-modal-title').textContent = 'Редактировать';
+    document.getElementById('exp-date').value = e.date;
+    document.getElementById('exp-name').value = e.name;
+    document.getElementById('exp-amount').value = e.amount;
+    document.getElementById('exp-who').value = e.who;
+    setTimeout(() => document.getElementById('exp-cat').value = e.category, 50);
+  } else {
+    document.getElementById('exp-modal-title').textContent = 'Добавить расход';
+    document.getElementById('exp-date').value = today;
+    document.getElementById('exp-name').value = '';
+    document.getElementById('exp-amount').value = '';
+    document.getElementById('exp-who').value = 'diana';
+  }
+  document.getElementById('exp-cat').innerHTML = data.categories.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+  openModal('exp-modal');
+}
+
+function saveExpense() {
+  const e = {
+    id: editingId || uid(),
+    date: document.getElementById('exp-date').value,
+    name: document.getElementById('exp-name').value.trim(),
+    amount: +document.getElementById('exp-amount').value,
+    category: document.getElementById('exp-cat').value,
+    who: document.getElementById('exp-who').value,
+  };
+  if (!e.name || !e.amount || !e.date) return;
+  if (editingId) { const i = data.expenses.findIndex(x => x.id === editingId); data.expenses[i] = e; }
+  else data.expenses.unshift(e);
+  saveData(); closeModal('exp-modal'); renderExpenses(); renderOverview();
+}
+
+function editExpense(id) { openExpModal(id); }
+
+function deleteExpense(id) {
+  if (!confirm('Удалить расход?')) return;
+  data.expenses = data.expenses.filter(e => e.id !== id);
+  saveData(); renderExpenses();
+}
+
+// ── GOALS ─────────────────────────────────────────────────────────────────────
+function renderGoals() {
+  document.getElementById('goals-list').innerHTML = data.goals.length ? data.goals.map(g => {
+    const pct = Math.min(100, Math.round(g.saved / g.target * 100));
+    const left = g.target - g.saved;
+    const deadline = g.deadline ? new Date(g.deadline) : null;
+    const daysLeft = deadline ? Math.ceil((deadline - new Date()) / 86400000) : null;
+    return `<div class="card">
+      <div class="flex-between" style="margin-bottom:12px">
+        <div class="card-title" style="margin-bottom:0"><div class="icon" style="background:${g.color}22">${g.name.slice(-2)}</div>${g.name}</div>
+        <div class="flex-center">
+          <button class="btn btn-primary btn-sm" onclick="openDepositModal('${g.id}')">+ Пополнить</button>
+          <button class="edit-btn" onclick="openGoalModal('${g.id}')">✏️</button>
+          <button class="del-btn" onclick="deleteGoal('${g.id}')">✕</button>
+        </div>
+      </div>
+      <div class="flex-between" style="margin-bottom:6px;font-size:13px">
+        <span class="text-muted">Накоплено</span>
+        <span class="font-bold" style="color:${g.color}">${fmt(g.saved)}</span>
+      </div>
+      <div class="progress-track" style="height:14px"><div class="progress-fill" style="width:${pct}%;background:${g.color}"></div></div>
+      <div class="flex-between" style="margin-top:8px;font-size:12px">
+        <span class="text-muted">${pct}% от цели ${fmt(g.target)}</span>
+        <span style="color:var(--red)">${pct < 100 ? 'Осталось ' + fmt(left) : '✓ Цель достигнута!'}</span>
+      </div>
+      ${daysLeft !== null ? `<div class="text-muted" style="font-size:11px;margin-top:4px">Дедлайн: ${g.deadline} · ${daysLeft > 0 ? daysLeft + ' дн.' : daysLeft === 0 ? 'сегодня!' : 'просрочено'}</div>` : ''}
+    </div>`;
+  }).join('') : '<div class="empty-state"><div class="big">🎯</div>Нет копилок.<br>Создай первую!</div>';
+}
+
+function openGoalModal(id) {
+  editingId = id || null;
+  if (id) {
+    const g = data.goals.find(x => x.id === id);
+    document.getElementById('goal-modal-title').textContent = 'Редактировать';
+    document.getElementById('goal-name').value = g.name;
+    document.getElementById('goal-target').value = g.target;
+    document.getElementById('goal-saved').value = g.saved;
+    document.getElementById('goal-deadline').value = g.deadline || '';
+    document.getElementById('goal-color').value = g.color;
+  } else {
+    document.getElementById('goal-modal-title').textContent = 'Новая копилка';
+    document.getElementById('goal-name').value = '';
+    document.getElementById('goal-target').value = '';
+    document.getElementById('goal-saved').value = '0';
+    document.getElementById('goal-deadline').value = '';
+    document.getElementById('goal-color').value = '#3a7d5a';
+  }
+  openModal('goal-modal');
+}
+
+function saveGoal() {
+  const g = {
+    id: editingId || uid(),
+    name: document.getElementById('goal-name').value.trim(),
+    target: +document.getElementById('goal-target').value,
+    saved: +document.getElementById('goal-saved').value || 0,
+    deadline: document.getElementById('goal-deadline').value || null,
+    color: document.getElementById('goal-color').value,
+  };
+  if (!g.name || !g.target) return;
+  if (editingId) { const i = data.goals.findIndex(x => x.id === editingId); data.goals[i] = g; }
+  else data.goals.push(g);
+  saveData(); closeModal('goal-modal'); renderGoals();
+}
+
+function deleteGoal(id) {
+  if (!confirm('Удалить копилку?')) return;
+  data.goals = data.goals.filter(g => g.id !== id);
+  saveData(); renderGoals();
+}
+
+function openDepositModal(goalId) {
+  depositGoalId = goalId;
+  const g = data.goals.find(x => x.id === goalId);
+  document.getElementById('deposit-goal-name').textContent = g.name + ' · уже накоплено ' + fmt(g.saved);
+  document.getElementById('deposit-amount').value = '';
+  openModal('deposit-modal');
+}
+
+function confirmDeposit() {
+  const amount = +document.getElementById('deposit-amount').value;
+  if (!amount) return;
+  const g = data.goals.find(x => x.id === depositGoalId);
+  g.saved = Math.min(g.target, g.saved + amount);
+  saveData(); closeModal('deposit-modal'); renderGoals(); renderOverview();
+}
+
+// ── DEBTS ─────────────────────────────────────────────────────────────────────
+function renderDebts() {
+  const total = data.debts.reduce((s,d) => s + d.balance, 0);
+  const totalPayment = data.debts.reduce((s,d) => s + d.payment, 0);
+  document.getElementById('debt-kpis').innerHTML = `
+    <div class="kpi"><div class="kpi-label">Общий долг</div><div class="kpi-value kv-red">${fmtShort(total)}</div><div class="kpi-sub">₽</div></div>
+    <div class="kpi"><div class="kpi-label">Платежей/мес</div><div class="kpi-value kv-orange">${fmtShort(totalPayment)}</div><div class="kpi-sub">₽</div></div>
+  `;
+
+  document.getElementById('debts-list').innerHTML = data.debts.length ? data.debts.map(d => {
+    const monthlyInterest = d.rate > 0 ? Math.round(d.balance * d.rate / 100 / 12) : 0;
+    const whoColor = d.who === 'diana' ? '#6b4fa0' : '#2c5f8a';
+    const whoBg = d.who === 'diana' ? '#f0ebf8' : '#e8f0f8';
+    const whoLabel = d.who === 'diana' ? 'Диана' : 'Антон';
+    const monthsLeft = d.payment > monthlyInterest ? Math.ceil(d.balance / (d.payment - monthlyInterest)) : null;
+    return `<div class="card">
+      <div class="flex-between" style="margin-bottom:12px">
+        <div class="flex-center">
+          <div class="font-bold" style="font-size:15px">${d.name}</div>
+          <span class="badge" style="background:${whoBg};color:${whoColor}">${whoLabel}</span>
+        </div>
+        <div class="flex-center">
+          <button class="edit-btn" onclick="openDebtModal('${d.id}')">✏️</button>
+          <button class="del-btn" onclick="deleteDebt('${d.id}')">✕</button>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:center">
+        <div><div class="text-muted" style="font-size:11px">Остаток долга</div><div class="font-bold text-red" style="font-size:18px">${fmtShort(d.balance)}</div><div class="text-muted" style="font-size:10px">₽</div></div>
+        <div><div class="text-muted" style="font-size:11px">Мин. платёж</div><div class="font-bold kv-orange" style="font-size:18px">${fmtShort(d.payment)}</div><div class="text-muted" style="font-size:10px">₽/мес · ${d.day}-е</div></div>
+        <div><div class="text-muted" style="font-size:11px">${d.rate > 0 ? 'Проценты/мес' : 'Ставка'}</div><div class="font-bold" style="font-size:18px;color:${d.rate > 20 ? 'var(--red)' : 'var(--muted)'}">${d.rate > 0 ? fmtShort(monthlyInterest) : '—'}</div><div class="text-muted" style="font-size:10px">${d.rate > 0 ? '₽/мес · ' + d.rate + '%' : 'беспроцентно'}</div></div>
+      </div>
+      ${monthsLeft ? `<div style="margin-top:12px;padding:8px 12px;background:var(--yellow-light);border-radius:var(--radius-sm);font-size:12px;color:var(--yellow)">При текущем платеже закроется примерно за <strong>${monthsLeft} мес.</strong></div>` : ''}
+      <div style="margin-top:10px;display:flex;gap:8px">
+        <button class="btn btn-ghost btn-sm" onclick="makePayment('${d.id}',${d.payment})">Списать платёж ${fmt(d.payment)}</button>
+      </div>
+    </div>`;
+  }).join('') : '<div class="empty-state"><div class="big">✓</div>Долгов нет!</div>';
+}
+
+function makePayment(id, amount) {
+  const d = data.debts.find(x => x.id === id);
+  if (!d) return;
+  const monthlyInterest = d.rate > 0 ? Math.round(d.balance * d.rate / 100 / 12) : 0;
+  const principal = Math.min(d.balance, amount - monthlyInterest);
+  d.balance = Math.max(0, d.balance - principal);
+  if (d.balance === 0) { if (confirm('Долг закрыт! Удалить?')) { data.debts = data.debts.filter(x => x.id !== id); } }
+  saveData(); renderDebts();
+}
+
+function openDebtModal(id) {
+  editingId = id || null;
+  if (id) {
+    const d = data.debts.find(x => x.id === id);
+    document.getElementById('debt-modal-title').textContent = 'Редактировать';
+    document.getElementById('debt-name').value = d.name;
+    document.getElementById('debt-balance').value = d.balance;
+    document.getElementById('debt-payment').value = d.payment;
+    document.getElementById('debt-rate').value = d.rate;
+    document.getElementById('debt-who').value = d.who;
+    document.getElementById('debt-day').value = d.day;
+  } else {
+    document.getElementById('debt-modal-title').textContent = 'Добавить долг';
+    ['debt-name','debt-balance','debt-payment','debt-rate'].forEach(id => document.getElementById(id).value = '');
+  }
+  openModal('debt-modal');
+}
+
+function saveDebt() {
+  const d = {
+    id: editingId || uid(),
+    name: document.getElementById('debt-name').value.trim(),
+    balance: +document.getElementById('debt-balance').value,
+    payment: +document.getElementById('debt-payment').value,
+    rate: +document.getElementById('debt-rate').value || 0,
+    who: document.getElementById('debt-who').value,
+    day: +document.getElementById('debt-day').value,
+  };
+  if (!d.name || !d.balance) return;
+  if (editingId) { const i = data.debts.findIndex(x => x.id === editingId); data.debts[i] = d; }
+  else data.debts.push(d);
+  saveData(); closeModal('debt-modal'); renderDebts();
+}
+
+function deleteDebt(id) {
+  if (!confirm('Удалить долг?')) return;
+  data.debts = data.debts.filter(d => d.id !== id);
+  saveData(); renderDebts();
+}
+
+// ── SETTINGS ──────────────────────────────────────────────────────────────────
+function renderSettings() {
+  document.getElementById('fixed-payments-list').innerHTML = data.fixedPayments.map(f => `
+    <div class="flex-between" style="padding:8px 0;border-bottom:1px solid var(--border)">
+      <div>
+        <div style="font-weight:600;font-size:13px">${f.name}</div>
+        <div class="text-muted" style="font-size:11px">${fmt(f.amount)} · ${f.day}-е${f.until ? ' · до ' + f.until : ''}</div>
+      </div>
+      <button class="del-btn" onclick="deleteFixed('${f.id}')">✕</button>
+    </div>
+  `).join('');
+
+  document.getElementById('categories-list').innerHTML = data.categories.map(c => `
+    <div class="flex-between" style="padding:8px 0;border-bottom:1px solid var(--border)">
+      <div class="flex-center">
+        <div style="width:12px;height:12px;border-radius:50%;background:${c.color}"></div>
+        <span style="font-size:13px">${c.name}</span>
+      </div>
+      <button class="del-btn" onclick="deleteCategory('${c.id}')">✕</button>
+    </div>
+  `).join('');
+}
+
+function openFixedModal() { editingId = null; openModal('fixed-modal'); }
+
+function saveFixed() {
+  const f = {
+    id: uid(),
+    name: document.getElementById('fixed-name').value.trim(),
+    amount: +document.getElementById('fixed-amount').value,
+    day: +document.getElementById('fixed-day').value,
+    until: document.getElementById('fixed-until').value || null,
+  };
+  if (!f.name || !f.amount || !f.day) return;
+  data.fixedPayments.push(f);
+  saveData(); closeModal('fixed-modal'); renderSettings();
+}
+
+function deleteFixed(id) {
+  if (!confirm('Удалить?')) return;
+  data.fixedPayments = data.fixedPayments.filter(f => f.id !== id);
+  saveData(); renderSettings();
+}
+
+function addCategory() {
+  const name = document.getElementById('new-cat-name').value.trim();
+  const color = document.getElementById('new-cat-color').value;
+  if (!name) return;
+  data.categories.push({ id: uid(), name, color });
+  saveData(); renderSettings();
+  document.getElementById('new-cat-name').value = '';
+}
+
+function deleteCategory(id) {
+  if (!confirm('Удалить категорию?')) return;
+  data.categories = data.categories.filter(c => c.id !== id);
+  saveData(); renderSettings();
+}
+
+// ── CALENDAR ──────────────────────────────────────────────────────────────────
+function changeCalMonth(delta) {
+  calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() + delta, 1);
+  renderCalendar();
+}
+
+function renderCalendar() {
+  const y = calMonth.getFullYear(), m = calMonth.getMonth();
+  document.getElementById('cal-month-name').textContent = MONTHS_RU[m] + ' ' + y;
+
+  const today = new Date();
+  const fixed = getFixedForMonth(calMonth);
+  const dianaPeriods = getDianaSalaryPeriods(calMonth);
+
+  // Build day-keyed event map
+  const events = {};
+  const addEv = (day, type, item) => {
+    if (!events[day]) events[day] = { salaries: [], fixedPayments: [] };
+    events[day][type === 'salary' ? 'salaries' : 'fixedPayments'].push(item);
+  };
+
+  // Diana salary days falling in this month (17 and 27)
+  dianaPeriods.forEach(p => {
+    if (p.date.getFullYear() === y && p.date.getMonth() === m)
+      addEv(p.date.getDate(), 'salary', { who: 'Диана', amount: p.amount });
+  });
+
+  // Anton salary: 5th and 20th
+  addEv(5,  'salary', { who: 'Антон', amount: data.settings.antonZp1 });
+  addEv(20, 'salary', { who: 'Антон', amount: data.settings.antonZp2 });
+
+  // Fixed payments
+  fixed.forEach(f => addEv(f.day, 'fixed', { name: f.name, amount: f.amount }));
+
+  // Build calendar grid
+  const daysInMonth = new Date(y, m + 1, 0).getDate();
+  const firstDayOfWeek = (new Date(y, m, 1).getDay() + 6) % 7; // Mon=0
+  const DAY_NAMES = ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+
+  let html = '<div class="cal-grid">';
+  DAY_NAMES.forEach(d => { html += `<div class="cal-header">${d}</div>`; });
+  for (let i = 0; i < firstDayOfWeek; i++) html += '<div class="cal-day empty"></div>';
+
+  for (let day = 1; day <= daysInMonth; day++) {
+    const ev = events[day] || { salaries: [], fixedPayments: [] };
+    const hasSalary = ev.salaries.length > 0;
+    const hasFixed  = ev.fixedPayments.length > 0;
+    const isToday   = today.getFullYear() === y && today.getMonth() === m && today.getDate() === day;
+
+    let cls = 'cal-day';
+    if (hasSalary && hasFixed) cls += ' has-both';
+    else if (hasSalary) cls += ' has-salary';
+    else if (hasFixed)  cls += ' has-fixed';
+    if (isToday) cls += ' today';
+
+    const totalSalary = ev.salaries.reduce((s, x) => s + x.amount, 0);
+    const totalFixed  = ev.fixedPayments.reduce((s, x) => s + x.amount, 0);
+    const remain = totalSalary - totalFixed;
+
+    html += `<div class="${cls}">`;
+    html += `<div class="cal-day-num">${day}</div>`;
+    ev.salaries.forEach(s => {
+      html += `<div class="cal-salary-tag">+${fmtShort(s.amount)}<br><span style="color:var(--muted);font-weight:400">${s.who}</span></div>`;
+    });
+    ev.fixedPayments.forEach(f => {
+      const shortName = f.name.length > 13 ? f.name.slice(0, 13) + '…' : f.name;
+      html += `<div class="cal-fixed-tag">−${fmtShort(f.amount)}<br><span style="font-size:9px;color:var(--muted)">${shortName}</span></div>`;
+    });
+    if (hasSalary) {
+      const cls2 = remain >= 0 ? 'positive' : 'negative';
+      html += `<div class="cal-remain ${cls2}">${remain >= 0 ? '+' : ''}${fmtShort(remain)}</div>`;
+    }
+    html += '</div>';
+  }
+  html += '</div>';
+  document.getElementById('calendar-grid').innerHTML = html;
+
+  // Summary card — one row per salary day
+  const salaryDays = Object.entries(events)
+    .filter(([, ev]) => ev.salaries.length > 0)
+    .sort((a, b) => +a[0] - +b[0]);
+
+  if (salaryDays.length > 0) {
+    document.getElementById('cal-summary').innerHTML = salaryDays.map(([day, ev]) => {
+      const totalSalary = ev.salaries.reduce((s, x) => s + x.amount, 0);
+      const totalFixed  = ev.fixedPayments.reduce((s, x) => s + x.amount, 0);
+      const remain = totalSalary - totalFixed;
+      const color = remain >= 0 ? 'var(--green)' : 'var(--red)';
+      return `
+        <div style="padding:12px 0;border-bottom:1px solid var(--border)">
+          <div class="flex-between" style="margin-bottom:8px">
+            <div style="font-family:var(--font);font-weight:800;font-size:15px">${day}-е ${MONTHS_GEN[m]}</div>
+            <div style="font-family:var(--font);font-weight:800;font-size:15px;color:${color}">${fmt(remain)}</div>
+          </div>
+          <div style="font-size:12px;display:flex;flex-direction:column;gap:3px">
+            ${ev.salaries.map(s => `<div class="flex-between"><span style="color:var(--green)">+ ${s.who}</span><span style="color:var(--green);font-weight:700">${fmt(s.amount)}</span></div>`).join('')}
+            ${ev.fixedPayments.map(f => `<div class="flex-between"><span style="color:var(--red)">− ${f.name}</span><span style="color:var(--red);font-weight:700">${fmt(f.amount)}</span></div>`).join('')}
+          </div>
+        </div>`;
+    }).join('');
+    document.getElementById('cal-summary-card').style.display = '';
+  } else {
+    document.getElementById('cal-summary-card').style.display = 'none';
+  }
+}
+
+// ── MODAL HELPERS ─────────────────────────────────────────────────────────────
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+  overlay.addEventListener('click', e => { if (e.target === overlay) overlay.classList.remove('open'); });
+});
+
+// ── INIT ──────────────────────────────────────────────────────────────────────
+loadData();
+currentMonth = new Date();
+salaryMonth = new Date();
+expMonth = new Date();
+renderOverview();
+</script>
+</body>
+</html>
